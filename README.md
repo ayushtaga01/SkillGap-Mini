@@ -1,87 +1,138 @@
-# SkillGap Mini – Career Skill Analyzer
+# SkillGap Mini
 
-SkillGap Mini is a beginner-friendly career development tool. It helps users compare the skills they already have with skills commonly associated with a career role, then gives them a simple learning roadmap to work through.
+SkillGap Mini is a frontend web application that helps users identify gaps between their current skills and the skills required for a selected career role. It provides a simple, guided workflow for career selection, skill assessment, gap analysis, and learning-roadmap tracking.
 
-This project is currently a **frontend MVP** built for learning and demonstration. Its role and learning data are predefined in the frontend.
+The project is built as a learning-focused MVP for students and early-career learners.
 
-## Features
+## Problem Statement
 
-1. **Dashboard** – Introduces the tool and starts the analysis flow.
-2. **Career Role Selection** – Choose a predefined career direction.
-3. **Skills Checklist** – Mark the skills you already have.
-4. **Skill Gap Analysis** – See your skill coverage percentage and which skills you know or can improve.
-5. **Learning Roadmap** – Review beginner-friendly learning suggestions and track completed roadmap skills.
+Students and aspiring developers often find it difficult to determine which skills are required for a target role and which skills they still need to learn. Career guidance is commonly spread across different courses, tutorials, and job descriptions.
 
-### Supported roles
+## Project Objective
+
+The objective of SkillGap Mini is to provide a clear and structured way to:
+
+- Compare existing skills with role-specific requirements.
+- View skill coverage as a percentage.
+- Identify skills that need improvement.
+- Follow a practical learning roadmap for the selected role.
+
+## Key Features
+
+- **Dashboard:** Introduces the application and starts the career-assessment flow.
+- **Career Role Selection:** Allows users to select a predefined career role.
+- **Skills Checklist:** Enables users to mark the skills they already possess.
+- **Skill Gap Analysis:** Calculates the percentage of role skills already selected and separates known skills from skills to improve.
+- **Learning Roadmap:** Provides learning objectives, activities, and practical mini-tasks, with checkboxes for completion tracking.
+
+## Supported Roles
 
 - Frontend Developer
 - Python Developer
 
-## Technologies
+## Technology Stack
 
-- React
-- Vite
-- JavaScript
-- CSS
+- **Frontend:** React
+- **Build Tool:** Vite
+- **Programming Language:** JavaScript
+- **Styling:** CSS
 
-## Run on Windows
+## Installation and Local Setup
 
-You need Node.js and npm installed. Open PowerShell and run:
+### Prerequisites
+
+- Node.js
+- npm
+
+### Steps
+
+1. Open a terminal and navigate to the project folder.
+2. Move into the frontend directory:
+
+   ```powershell
+   cd frontend
+   ```
+
+3. Install the project dependencies:
+
+   ```powershell
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```powershell
+   npm run dev
+   ```
+
+5. Open the local URL printed by Vite in a browser.
+
+### Optional Validation Commands
+
+Run these commands from the `frontend` directory. Run `npm run build` before `npm run preview` so that the preview server serves the latest production build:
 
 ```powershell
-cd C:\Users\AYUSH\Desktop\SkillGap-Mini\frontend
-npm.cmd install
-npm.cmd run dev
+npm run lint
+npm run build
+npm run preview
 ```
 
-Open the local address printed by Vite in your browser. Keep the terminal open while using the app.
-
-To check the project or create a production build, run these from the same `frontend` folder:
-
-```powershell
-npm.cmd run lint
-npm.cmd run build
-```
-
-## Project structure
+## Project Folder Structure
 
 ```text
 SkillGap-Mini/
 ├── README.md
 └── frontend/
-    ├── index.html
-    ├── package.json
-    ├── package-lock.json
-    ├── vite.config.js
     ├── eslint.config.js
+    ├── index.html
+    ├── package-lock.json
+    ├── package.json
+    ├── vite.config.js
     ├── public/
-    │   ├── favicon.svg
-    │   └── icons.svg
+    │   └── favicon.svg
     └── src/
         ├── App.jsx
         ├── App.css
         ├── index.css
         ├── main.jsx
         ├── assets/
-        │   ├── hero.png
-        │   ├── react.svg
-        │   └── vite.svg
+        │   └── hero.png
         ├── components/
+        │   ├── LearningRoadmap.jsx
         │   ├── RoleSelection.jsx
-        │   ├── SkillsChecklist.jsx
         │   ├── SkillGapAnalysis.jsx
-        │   └── LearningRoadmap.jsx
+        │   └── SkillsChecklist.jsx
         └── data/
             └── careerData.js
 ```
 
-## Current data and limitations
+## How the Application Works
 
-- Career roles and their required skills are predefined in `frontend/src/data/careerData.js`.
-- Learning recommendations and priorities are predefined in the frontend roadmap component.
-- The app does **not** currently have a backend, database, or external AI API.
-- Role selections, checked skills, and roadmap completion are held in React state. **Progress resets after the page is refreshed.**
+1. The dashboard introduces the guided assessment flow.
+2. The user selects Frontend Developer or Python Developer.
+3. The application displays the role's predefined skills for checklist selection.
+4. Selected skills are compared with all skills required by the chosen role.
+5. The skill-gap screen displays skill coverage, known skills, and skills to improve.
+6. The learning-roadmap screen presents missing skills with a learning objective, recommended activity, and practical mini-task.
+7. The user can mark roadmap items as completed and view the current completion percentage.
 
-## Demo flow
+## Current Limitations
 
-Choose **Get Started**, select a role, mark the skills you already know, review your skill gap, and use the roadmap checkboxes to track learning progress. The flow is designed to be easy to explain and demonstrate as a college placement project MVP.
+- This is a frontend-only MVP.
+- Career roles and learning recommendations are predefined.
+- The application has no backend or database.
+- It does not use an external AI API.
+- Role selection, checklist selections, and roadmap progress are stored only in React state.
+- Progress resets after the browser refreshes.
+
+## Planned Future Improvements
+
+The following features are proposed for future development and are not currently implemented:
+
+- Persistent progress using browser storage or a database.
+- User accounts and role-based dashboards.
+- Additional career roles and customizable skill sets.
+- Personalized recommendations based on saved user progress.
+- Backend APIs for role, skill, and roadmap management.
+- AI-assisted learning recommendations and progress insights.
+- Progress history and downloadable skill-gap reports.
